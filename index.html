@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09070f">
+  <title>MVZIM | Loja Digital</title>
+  <style>
+    :root{--bg:#09070f;--panel:#151020;--panel2:#1d1530;--purple:#9b5cff;--pink:#d36bff;--text:#f7f2ff;--muted:#b7abc9;--line:#352447}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 80% 0%,#32114c 0,transparent 32%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
+    header{padding:22px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:#09070feF;backdrop-filter:blur(12px);z-index:5}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{font-size:27px;font-weight:900;letter-spacing:2px}.logo span{color:var(--purple)}
+    nav{display:flex;gap:22px;color:var(--muted);font-size:14px}nav a:hover{color:white}
+    .hero{padding:76px 0 58px;display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center}
+    .eyebrow{color:#c99bff;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:bold}
+    h1{font-size:clamp(42px,7vw,76px);line-height:.98;margin:15px 0}.glow{color:var(--purple);text-shadow:0 0 25px #9b5cff70}
+    .lead{color:var(--muted);line-height:1.7;max-width:560px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+    .btn{display:inline-block;padding:14px 20px;border-radius:12px;font-weight:bold;background:linear-gradient(110deg,#8745ed,#bd61ff);color:white;box-shadow:0 8px 30px #8c42e844;border:0;cursor:pointer}
+    .btn.secondary{background:transparent;border:1px solid var(--line);box-shadow:none}
+    .hero-card{background:linear-gradient(145deg,#211331,#100d18);border:1px solid #58317a;border-radius:24px;padding:28px;box-shadow:0 0 55px #8a38d522}
+    .hero-card .symbol{font-size:70px;text-align:center;margin:8px 0 18px}.hero-card h2{text-align:center;margin:0 0 8px}.hero-card p{text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
+    section{padding:35px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}
+    h2{font-size:28px;margin:0}.section-head p{color:var(--muted);margin:8px 0 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .product{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;min-height:205px;display:flex;flex-direction:column}
+    .tag{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#d4adff;background:#38204f;padding:7px 10px;border-radius:20px;align-self:flex-start}
+    .product h3{margin:18px 0 8px}.product p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 18px}.product .btn{margin-top:auto;text-align:center;padding:11px}
+    .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.trust div{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:20px}.trust b{display:block;margin-bottom:7px}.trust span{color:var(--muted);font-size:13px;line-height:1.5}
+    .notice{margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:12px;line-height:1.6}
+    footer{border-top:1px solid var(--line);margin-top:40px;padding:25px 0;color:var(--muted);font-size:13px}
+    .admin-panel{background:#120d1b;border:1px solid #58317a;border-radius:18px;padding:20px;margin-top:18px}
+    .admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .admin-form label{display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:13px}
+    .admin-form input,.admin-form select,.admin-form textarea,.auth-input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#09070f;color:var(--text);font:inherit}
+    .admin-form textarea{min-height:78px;resize:vertical}.admin-form .full{grid-column:1/-1}
+    .admin-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .small-btn{border:1px solid var(--line);background:#241631;color:white;padding:9px 12px;border-radius:9px;cursor:pointer}
+    .price{font-weight:800;color:#d5aaff;font-size:20px;margin:0 0 14px}
+    .admin-note{color:var(--muted);font-size:12px;line-height:1.5;margin-top:12px}
+    .auth-box{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:650px;margin-top:14px}
+    .auth-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    #login-status{color:#d5aaff;font-size:13px;line-height:1.5}
+    .hidden{display:none!important}
+    @media(max-width:600px){.admin-form,.auth-box{grid-template-columns:1fr}.admin-form .full{grid-column:auto}}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:52px}.grid{grid-template-columns:1fr}.trust{grid-template-columns:1fr}nav{gap:12px;font-size:12px}.hero-card{max-width:460px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#">MV<span>Z</span>IM</a>
+  <nav><a href="#vendas">Vendas</a><a href="#produtos">Produtos</a><a href="#seguranca">Como funciona</a><a href="#contato">Contato</a><a href="#painel">Painel</a></nav>
+</div></header>
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">Loja digital • MVZIM</div>
+      <h1>Seu próximo<br><span class="glow">nível começa aqui.</span></h1>
+      <p class="lead">Bem-vindo à MVZIM. Confira o catálogo, veja as informações de cada produto e fale diretamente para tirar dúvidas antes de qualquer negociação.</p>
+      <div class="actions"><a class="btn" href="#produtos">Ver catálogo</a><a class="btn secondary" href="#contato">Falar com a loja</a></div>
+    </div>
+    <div class="hero-card"><div class="symbol">✦</div><h2>MVZIM STORE</h2><p>Atendimento transparente, informações claras e negociação combinada antes da compra.</p></div>
+  </div>
+
+  <section class="wrap" id="vendas">
+    <div class="section-head"><div><h2>Área de vendas</h2><p>Escolha uma categoria e consulte os produtos disponíveis.</p></div></div>
+    <div class="grid">
+      <article class="product">
+        <span class="tag">Categoria · Free Fire</span><h3>Produtos Free Fire</h3>
+        <p>Consulte as opções disponíveis, descrição e condições antes de fechar a compra.</p>
+        <a class="btn" href="https://wa.me/5573994996580?text=Ol%C3%A1%2C%20quero%20consultar%20os%20produtos%20Free%20Fire%20da%20MVZIM." target="_blank" rel="noopener">Comprar / consultar</a>
+      </article>
+      <article class="product">
+        <span class="tag">Categoria · Roblox</span><h3>Produtos Roblox</h3>
+        <p>Consulte as opções disponíveis, descrição e condições antes de fechar a compra.</p>
+        <a class="btn" href="https://wa.me/5573994996580?text=Ol%C3%A1%2C%20quero%20consultar%20os%20produtos%20Roblox%20da%20MVZIM." target="_blank" rel="noopener">Comprar / consultar</a>
+      </article>
+      <article class="product">
+        <span class="tag">Atendimento</span><h3>Falar com a MVZIM</h3>
+        <p>Peça informações sobre disponibilidade, valores e formas de pagamento.</p>
+        <a class="btn" href="https://wa.me/5573994996580?text=Ol%C3%A1%2C%20MVZIM!%20Quero%20saber%20mais%20sobre%20as%20vendas." target="_blank" rel="noopener">Ir para o WhatsApp</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="produtos">
+    <div class="section-head"><div><h2>Catálogo</h2><p>Produtos cadastrados pela administração da MVZIM.</p></div></div>
+    <div class="grid" id="product-list"><p class="lead">Carregando produtos...</p></div>
+  </section>
+
+  <section class="wrap" id="seguranca">
+    <div class="section-head"><div><h2>Como funciona</h2><p>Informação clara antes de fechar qualquer negócio.</p></div></div>
+    <div class="trust">
+      <div><b>01 · Consulte</b><span>Veja a descrição e tire suas dúvidas sobre o produto.</span></div>
+      <div><b>02 · Combine</b><span>Confirme preço, condições e o que está incluído antes de pagar.</span></div>
+      <div><b>03 · Finalize</b><span>Use apenas meios de pagamento seguros e guarde o comprovante da negociação.</span></div>
+    </div>
+    <div class="notice">A MVZIM deve anunciar apenas produtos e serviços que possa transferir ou fornecer legitimamente. Confira as regras oficiais de cada plataforma. Nunca envie senhas, códigos de verificação ou dados de recuperação pelo site.</div>
+  </section>
+
+  <section class="wrap" id="login">
+    <div class="admin-panel">
+      <h2>Entrar na MVZIM</h2>
+      <p class="admin-note">Entre com o e-mail e a senha da conta cadastrada no Supabase.</p>
+      <div class="auth-box">
+        <input class="auth-input" id="email" type="email" autocomplete="email" placeholder="Seu e-mail">
+        <input class="auth-input" id="password" type="password" autocomplete="current-password" placeholder="Sua senha">
+      </div>
+      <div class="auth-actions">
+        <button class="btn" id="register" type="button">Criar conta</button>
+        <button class="btn" id="login-button" type="button">Entrar</button>
+        <button class="small-btn hidden" id="logout-button" type="button">Sair</button>
+      </div>
+      <p id="login-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="wrap hidden" id="painel">
+    <div class="section-head"><div><h2>Painel administrativo</h2><p>Cadastre, edite e remova produtos da loja.</p></div></div>
+    <div class="admin-panel">
+      <form id="product-form" class="admin-form">
+        <label>Nome do produto<input id="p-name" maxlength="70" required placeholder="Ex.: Produto digital"></label>
+        <label>Categoria<select id="p-category"><option>Free Fire</option><option>Roblox</option><option>Outro</option></select></label>
+        <label>Preço (R$)<input id="p-price" type="number" min="0" step="0.01" required placeholder="0,00"></label>
+        <label>Disponibilidade<select id="p-status"><option value="Disponível">Disponível</option><option value="Indisponível">Indisponível</option></select></label>
+        <label class="full">Descrição<textarea id="p-description" maxlength="240" placeholder="Descreva o produto e as condições..."></textarea></label>
+        <div class="full admin-tools"><button class="btn" type="submit" id="save-product">Adicionar produto</button><button class="small-btn" type="button" id="cancel-edit" hidden>Cancelar edição</button></div>
+      </form>
+      <p class="admin-note">Os produtos ficam salvos no Supabase e aparecem no catálogo para todos os visitantes. Somente a conta cadastrada como administradora pode gerenciar produtos.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="contato">
+    <div class="section-head"><div><h2>Fale com a MVZIM</h2><p>Atendimento pelo WhatsApp.</p></div></div>
+    <a class="btn" href="https://wa.me/5573994996580" target="_blank" rel="noopener">Abrir WhatsApp</a>
+    <p class="lead" style="font-size:13px">Confira se o número comercial está correto antes de publicar.</p>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 MVZIM. Todos os direitos reservados.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(async function(){
+  const SUPABASE_URL = "https://ykqkvjbutsnwtszaduog.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_bYbcDVk7lq3TIcKOg2yEPA_C98oYS8R";
+  const { createClient } = window.supabase;
+  const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const list = document.getElementById("product-list");
+  const form = document.getElementById("product-form");
+  const panel = document.getElementById("painel");
+  const statusEl = document.getElementById("login-status");
+  const emailEl = document.getElementById("email");
+  const passwordEl = document.getElementById("password");
+  const loginBtn = document.getElementById("login-button");
+  const registerBtn = document.getElementById("register");
+  const logoutBtn = document.getElementById("logout-button");
+  const cancelEditBtn = document.getElementById("cancel-edit");
+  let editingId = null;
+
+  function say(message, isError=false){
+    statusEl.textContent = message;
+    statusEl.style.color = isError ? "#ff9baf" : "#d5aaff";
+  }
+  function money(value){
+    const n = Number(value);
+    return n > 0 ? n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}) : "Consulte o preço";
+  }
+  function whatsappLink(name){
+    const msg = encodeURIComponent("Olá! Tenho interesse no produto: " + name + ". Pode me passar as informações?");
+    return "https://wa.me/5573994996580?text=" + msg;
+  }
+  function render(products){
+    list.innerHTML = "";
+    if(!products || !products.length){
+      list.innerHTML = '<p class="lead">Nenhum produto cadastrado ainda.</p>';
+      return;
+    }
+    products.forEach(p=>{
+      const card = document.createElement("article"); card.className = "product";
+      const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = p.category || "Outro";
+      const title = document.createElement("h3"); title.textContent = p.name;
+      const desc = document.createElement("p"); desc.textContent = p.description || "Consulte as informações pelo WhatsApp.";
+      const price = document.createElement("div"); price.className = "price"; price.textContent = money(p.price);
+      const state = document.createElement("p"); state.textContent = p.status || "Disponível";
+      state.style.color = p.status === "Disponível" ? "#c99bff" : "#b7abc9";
+      const buy = document.createElement("a"); buy.className = "btn"; buy.textContent = p.status === "Disponível" ? "Consultar no WhatsApp" : "Indisponível";
+      buy.href = whatsappLink(p.name); buy.target = "_blank"; buy.rel = "noopener";
+      if(p.status !== "Disponível"){ buy.removeAttribute("href"); buy.style.opacity = ".5"; buy.style.pointerEvents = "none"; }
+
+      card.append(tag,title,desc,price,state,buy);
+      if(!panel.classList.contains("hidden")){
+        const tools = document.createElement("div"); tools.className = "admin-tools";
+        const edit = document.createElement("button"); edit.className = "small-btn"; edit.type = "button"; edit.textContent = "Editar";
+        edit.addEventListener("click",()=>startEdit(p));
+        const del = document.createElement("button"); del.className = "small-btn"; del.type = "button"; del.textContent = "Excluir";
+        del.addEventListener("click",()=>deleteProduct(p.id));
+        tools.append(edit,del); card.appendChild(tools);
+      }
+      list.appendChild(card);
+    });
+  }
+  async function loadProducts(){
+    list.innerHTML = '<p class="lead">Carregando produtos...</p>';
+    const {data,error} = await db.from("mvzim_products").select("*").order("id",{ascending:false});
+    if(error){
+      list.innerHTML = '<p class="lead">Não foi possível carregar o catálogo. Verifique a configuração do Supabase.</p>';
+      console.error(error);
+      return;
+    }
+    render(data);
+  }
+  async function refreshAdmin(){
+    const {data:{user}} = await db.auth.getUser();
+    if(!user){
+      panel.classList.add("hidden");
+      logoutBtn.classList.add("hidden");
+      await loadProducts();
+      return;
+    }
+    const {data,error} = await db.from("mvzim_admins").select("user_id").eq("user_id",user.id).maybeSingle();
+    if(error){
+      console.error(error);
+      say("Você entrou, mas não foi possível verificar a permissão de administrador.",true);
+      panel.classList.add("hidden");
+    } else if(data){
+      panel.classList.remove("hidden");
+      logoutBtn.classList.remove("hidden");
+      say("Login realizado. Acesso de administrador liberado.");
+    } else {
+      panel.classList.add("hidden");
+      logoutBtn.classList.remove("hidden");
+      say("Você está conectado, mas esta conta não está cadastrada como administradora.",true);
+    }
+    await loadProducts();
+  }
+  async function signIn(){
+    const email=emailEl.value.trim(), password=passwordEl.value;
+    if(!email || !password){say("Informe seu e-mail e sua senha.",true);return;}
+    const {error}=await db.auth.signInWithPassword({email,password});
+    if(error){say("Não foi possível entrar: "+error.message,true);return;}
+    await refreshAdmin();
+  }
+  async function signUp(){
+    const email=emailEl.value.trim(), password=passwordEl.value;
+    if(!email || !password){say("Informe seu e-mail e crie uma senha.",true);return;}
+    if(password.length < 6){say("A senha precisa ter pelo menos 6 caracteres.",true);return;}
+    const {data,error}=await db.auth.signUp({email,password});
+    if(error){say("Não foi possível criar a conta: "+error.message,true);return;}
+    if(data.session){say("Conta criada e conectada. Se esta conta for administradora, ela precisa estar cadastrada em mvzim_admins.");await refreshAdmin();}
+    else{say("Cadastro enviado. Confira seu e-mail para confirmar a conta e depois entre.");}
+  }
+  async function signOut(){
+    const {error}=await db.auth.signOut();
+    if(error){say("Erro ao sair: "+error.message,true);return;}
+    panel.classList.add("hidden");logoutBtn.classList.add("hidden");form.reset();editingId=null;
+    say("Você saiu da sua conta.");
+    await loadProducts();
+  }
+  function startEdit(p){
+    editingId=p.id;
+    document.getElementById("p-name").value=p.name || "";
+    document.getElementById("p-category").value=p.category || "Outro";
+    document.getElementById("p-price").value=p.price ?? 0;
+    document.getElementById("p-status").value=p.status || "Disponível";
+    document.getElementById("p-description").value=p.description || "";
+    document.getElementById("save-product").textContent="Salvar alterações";
+    cancelEditBtn.hidden=false;
+    document.getElementById("painel").scrollIntoView({behavior:"smooth"});
+  }
+  function resetEdit(){
+    editingId=null;form.reset();
+    document.getElementById("save-product").textContent="Adicionar produto";
+    cancelEditBtn.hidden=true;
+  }
+  async function deleteProduct(id){
+    if(!confirm("Tem certeza de que deseja excluir este produto?")) return;
+    const {error}=await db.from("mvzim_products").delete().eq("id",id);
+    if(error){say("Não foi possível excluir: "+error.message,true);return;}
+    say("Produto excluído.");
+    await loadProducts();
+  }
+
+  loginBtn.addEventListener("click",signIn);
+  registerBtn.addEventListener("click",signUp);
+  logoutBtn.addEventListener("click",signOut);
+  cancelEditBtn.addEventListener("click",resetEdit);
+  form.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const product={
+      name:document.getElementById("p-name").value.trim(),
+      category:document.getElementById("p-category").value,
+      price:Number(document.getElementById("p-price").value),
+      status:document.getElementById("p-status").value,
+      description:document.getElementById("p-description").value.trim()
+    };
+    if(!product.name || !Number.isFinite(product.price) || product.price<0){say("Confira o nome e o preço do produto.",true);return;}
+    let result;
+    if(editingId!==null) result=await db.from("mvzim_products").update(product).eq("id",editingId);
+    else result=await db.from("mvzim_products").insert(product);
+    if(result.error){say("Não foi possível salvar o produto: "+result.error.message,true);return;}
+    say(editingId!==null ? "Produto atualizado com sucesso." : "Produto adicionado com sucesso.");
+    resetEdit();
+    await loadProducts();
+  });
+
+  await loadProducts();
+  await refreshAdmin();
+  db.auth.onAuthStateChange(()=>{ setTimeout(refreshAdmin,0); });
+})();
+</script>
+<script>
+window.$crisp=[];window.CRISP_WEBSITE_ID="c398241f-7c64-4bdf-8f59-6974f5e0fc04";
+(function(){var d=document,s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("script")[0].parentNode.appendChild(s);})();
+</script>
+</body>
+</html>
